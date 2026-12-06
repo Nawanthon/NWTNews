@@ -1,0 +1,23 @@
+{
+  "name": "nwtnews-pipeline",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "run": "node src/run.mjs",
+    "dry": "DRY_RUN=1 node src/run.mjs",
+    "card-test": "node src/card-test.mjs"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "@mozilla/readability": "^0.6.0",
+    "@supabase/supabase-js": "^2.120.0",
+    "jsdom": "^31.0.1",
+    "rss-parser": "^3.13.0",
+    "sharp": "^0.35.6",
+    "twitter-api-v2": "^1.31.0",
+    "zod": "^4.6.7"
+  }
+}

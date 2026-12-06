@@ -1,0 +1,12 @@
+{
+  "_note": "รายชื่อ RSS ที่ดึงข่าว แก้ได้ที่นี่ enabled=false เพื่อปิดชั่วคราว Reuters และ AP ไม่มี RSS สาธารณะแล้ว จึงไม่ได้ใส่",
+  "feeds": [
+    { "name": "BBC News", "url": "https://feeds.bbci.co.uk/news/world/rss.xml", "enabled": true },
+    { "name": "Al Jazeera", "url": "https://www.aljazeera.com/xml/rss/all.xml", "enabled": true },
+    { "name": "The Guardian", "url": "https://www.theguardian.com/world/rss", "enabled": true },
+    { "name": "DW", "url": "https://rss.dw.com/rdf/rss-en-world", "enabled": true },
+    { "name": "France 24", "url": "https://www.france24.com/en/rss", "enabled": true },
+    { "name": "NPR", "url": "https://feeds.npr.org/1004/rss.xml", "enabled": true }
+  ],
+  "skipUrlPatterns": ["/video/", "/videos/", "/live/", "/sport/", "/sports/", "/podcast", "/gallery/", "/in-pictures/", "/av/"]
+}

@@ -1,0 +1,65 @@
+name: News pipeline
+
+on:
+  schedule:
+    # 07:00 และ 17:00 เวลาไทย (UTC+7)
+    - cron: "0 0 * * *"
+    - cron: "0 10 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "ทดสอบโดยไม่บันทึกลงเว็บและไม่โพสต์โซเชียล"
+        type: boolean
+        default: false
+
+concurrency:
+  group: news-pipeline
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Kill switch: ตั้ง Repository variable PIPELINE_ENABLED=false เพื่อหยุดทั้งระบบ
+    if: vars.PIPELINE_ENABLED != 'false'
+    defaults:
+      run:
+        working-directory: pipeline
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: pipeline/package-lock.json
+      - run: npm ci
+      - name: Download Anuphan font (OFL)
+        run: curl -sfL -o fonts/Anuphan.ttf "https://raw.githubusercontent.com/google/fonts/main/ofl/anuphan/Anuphan%5Bwght%5D.ttf"
+      - name: Run pipeline
+        run: node src/run.mjs
+        env:
+          DRY_RUN: ${{ inputs.dry_run && '1' || '0' }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SITE_URL: ${{ vars.SITE_URL }}
+          MODEL: ${{ vars.MODEL }}
+          DAILY_LIMIT: ${{ vars.DAILY_LIMIT }}
+          PER_RUN_LIMIT: ${{ vars.PER_RUN_LIMIT }}
+          SOCIAL_ENABLED: ${{ vars.SOCIAL_ENABLED }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+      - name: Upload dry-run output
+        if: ${{ inputs.dry_run }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: dry-run-output
+          path: pipeline/out/
