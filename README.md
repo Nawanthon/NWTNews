@@ -13,7 +13,7 @@
 
 1. **Supabase**: SQL Editor รัน `site/setup/01-schema.sql` → สร้างบัญชีใน Authentication → แก้อีเมลแล้วรัน `site/setup/03-promote-admin.sql` → รัน `supabase/05-pipeline.sql`
 2. **เว็บ**: ใส่ Project URL และ anon/publishable key ใน `site/config.js` (ห้ามใส่ service_role key)
-3. **Netlify**: Site configuration → Build & deploy → Link repository → เลือก repo นี้ (ระบบอ่าน `netlify.toml` เอง) และเปลี่ยนชื่อ site เป็น `nwtnews`
+3. **Netlify**: Project configuration → Developer settings → Continuous deployment → Repository → Link repository → เลือก repo นี้ branch `main` (ระบบอ่าน `netlify.toml` เอง) แล้วเปลี่ยนชื่อที่ Project overview → Customize → Manage project name and cover image → `nwtnews`
 4. **GitHub → Settings → Secrets and variables → Actions**
    - Secrets: `ANTHROPIC_API_KEY`, `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`
    - โซเชียล (ใส่เฉพาะที่ต้องการ): `FB_PAGE_ID`, `FB_PAGE_TOKEN`, `IG_USER_ID`, `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN`, `X_ACCESS_SECRET`
