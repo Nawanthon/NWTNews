@@ -8,6 +8,9 @@ import path from 'node:path';
 const FONT_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'fonts');
 process.env.FONTCONFIG_FILE ||= path.join(FONT_DIR, 'fonts.conf');
 const { default: sharp } = await import('sharp');
+import { readFileSync } from 'node:fs';
+// โลโก้ NWT สีขาวของเจ้าของเว็บ (812x288 ย่อเหลือสูง 160px)
+const LOGO = 'data:image/png;base64,' + readFileSync(path.join(FONT_DIR, '..', 'assets', 'logo-white.png')).toString('base64');
 const BRAND = '#c90016';
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
@@ -47,7 +50,7 @@ export async function renderCard({ title, category, source, dateText }) {
   <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14161c"/><stop offset="1" stop-color="#262a33"/></linearGradient></defs>
   <rect width="1080" height="1080" fill="url(#g)"/>
   <rect x="0" y="0" width="1080" height="14" fill="${BRAND}"/>
-  <text x="80" y="140" font-size="54" font-weight="400"  fill="#ffffff">NWT<tspan font-weight="800">WORLD</tspan></text>
+  <image x="80" y="80" width="225" height="80" href="${LOGO}"/>
   <rect x="80" y="190" width="${Math.max(160, visualLen(category) * 19 + 48)}" height="58" rx="4" fill="${BRAND}"/>
   <text x="104" y="231" font-size="32" font-weight="600" fill="#ffffff">${esc(category)}</text>
   ${titleSvg}

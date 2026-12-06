@@ -123,3 +123,8 @@ a{transition:color .15s ease}a:hover{color:#ad0015} .wrap{width:min(1300px,calc(
 }
 @media(max-width:420px){.lead-story h2{font-size:28px}.about-points{grid-template-columns:1fr}.footer .wrap{gap:15px}.utility-brand{letter-spacing:0}}
 @media print{.utility-bar,.main-nav,.newswire,.footer,.share-side,.article-bottom,.progress{display:none!important}body{background:white}.article-columns{display:block}.article-content{font-size:12pt}}
+
+/* โลโก้ NWT (ไฟล์ภาพของเจ้าของเว็บ) */
+.brand-logo{display:block;height:37px;width:auto}
+.footer .brand-logo{height:31px}
+@media(max-width:750px){.brand-logo{height:31px}}
