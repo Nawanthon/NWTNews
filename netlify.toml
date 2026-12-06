@@ -1,0 +1,4 @@
+# เว็บเป็นไฟล์ static ในโฟลเดอร์ site/ ไม่ต้อง build
+[build]
+  publish = "site"
+  command = ""
